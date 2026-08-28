@@ -1,0 +1,38 @@
+# Dataset (already tracked as excluded — regenerable/too large to commit)
+QR codes/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ML generated data & trained models (regenerable from scripts — don't bloat the repo)
+ml/data/*.csv
+ml/**/models/*.joblib
+ml/**/models/*.h5
+ml/**/models/*.keras
+ml/**/*.png
+ml/**/*.jpg
+!ml/notebooks/**
+
+# Backend
+backend/models/*.joblib
+backend/models/*.h5
+backend/models/*.keras
+backend/__pycache__/
+
+# Frontend (Node/React)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Environment / secrets
+.env
+*.env.local
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
