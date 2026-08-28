@@ -1,0 +1,9 @@
+numpy
+pandas
+opencv-python
+pyzbar
+scikit-learn
+tqdm
+matplotlib
+seaborn
+joblib
