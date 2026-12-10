@@ -36,12 +36,12 @@ const PILLARS = [
   {
     no: "I",
     title: "Feature analysis",
-    body: "Module density, alignment irregularities, texture and payload descriptors, classified by Random Forest, SVM and Logistic Regression.",
+    body: "Image statistics and link properties, classified by Logistic Regression, Linear SVM, Random Forest and Gradient Boosting.",
   },
   {
     no: "II",
     title: "Image analysis",
-    body: "Raw QR images passed straight to convolutional networks (a custom baseline, VGG and ResNet) that learn the patterns themselves.",
+    body: "A convolutional network built from scratch reads the QR image and learns the patterns itself.",
   },
   {
     no: "III",
@@ -95,8 +95,8 @@ export default function Home({ onAnalyse }) {
 
       <section className="rule-strip">
         <div><span className="stat">2</span><span className="stat-label">detection paradigms</span></div>
-        <div><span className="stat">6+</span><span className="stat-label">models compared</span></div>
-        <div><span className="stat">URL · UPI · Wi-Fi</span><span className="stat-label">payloads decoded</span></div>
+        <div><span className="stat">5</span><span className="stat-label">models compared</span></div>
+        <div><span className="stat">URL</span><span className="stat-label">web links checked</span></div>
         <div><span className="stat">Grad-CAM</span><span className="stat-label">visual explanations</span></div>
       </section>
 

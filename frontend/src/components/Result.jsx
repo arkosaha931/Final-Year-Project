@@ -83,7 +83,7 @@ export default function Result({ analysis, onAnalyseAnother, onHome }) {
           <p className="lede">
             {malicious
               ? "This code shows signs of a phishing or harmful destination. Do not scan it or open its contents."
-              : "No malicious indicators were found. The code appears safe to scan."}
+              : "Neither verdict is a guarantee. Check the address below before opening it."}
           </p>
           <div className="verdict-meta">
             <span>{agree ? "Both models agree" : "Models disagree — verdict from combined score"}</span>
