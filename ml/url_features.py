@@ -52,7 +52,7 @@ def extract_url_features(raw_payload):
     feats["payload_truncated"] = int(payload.endswith("..."))
 
     try:
-        parsed = urlparse(payload if "://" in payload else f"http://{payload}")
+        parsed = urlparse(payload if re.match(r"^[a-zA-Z]+://", payload) else f"http://{payload}")
     except ValueError:
         return feats
 
@@ -74,7 +74,7 @@ def extract_url_features(raw_payload):
             feats["has_at_symbol"] = int("@" in payload)
             feats["is_https"] = int(parsed.scheme == "https")
             feats["has_suspicious_keyword"] = int(any(k in payload.lower() for k in SUSPICIOUS_KEYWORDS))
-            feats["is_shortened"] = int(any(s in payload.lower() for s in SHORTENERS))
+            feats["is_shortened"] = int((parsed.hostname or "") in SHORTENERS)   
             feats["has_port"] = int(bool(PORT_PATTERN.search(parsed.netloc)))
         except ValueError:
             pass
