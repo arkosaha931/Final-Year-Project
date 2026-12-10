@@ -1,15 +1,19 @@
+import os
+os.environ["KERAS_BACKEND"] = "torch"  # must be set before keras is imported
+
 import argparse
 import json
 from pathlib import Path
 
+import keras
+import torch
 import matplotlib.pyplot as plt
 import seaborn as sns
-import tensorflow as tf
+from keras import layers, models
 from sklearn.metrics import (
     RocCurveDisplay, accuracy_score, confusion_matrix, f1_score,
     precision_score, recall_score, roc_auc_score,
 )
-from tensorflow.keras import layers, models
 
 from cnn_dataset import IMG_SIZE, load_splits
 
@@ -38,9 +42,9 @@ def build_model():
         layers.Dense(1, activation="sigmoid"),
     ])
     model.compile(
-        optimizer=tf.keras.optimizers.Adam(1e-3),
+        optimizer=keras.optimizers.Adam(1e-3),
         loss="binary_crossentropy",
-        metrics=["accuracy", tf.keras.metrics.AUC(name="auc")],
+        metrics=["accuracy", keras.metrics.AUC(name="auc")],
     )
     return model
 
@@ -48,20 +52,22 @@ def build_model():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--epochs", type=int, default=25)
-    parser.add_argument("--limit", type=int, default=None, help="cap images per class, for a quick smoke test")
+    parser.add_argument("--limit", type=int, default=None, help="cap images per class, for a quick test")
     args = parser.parse_args()
 
     OUT_DIR.mkdir(exist_ok=True)
     MODEL_DIR.mkdir(exist_ok=True)
 
-    train_ds, val_ds, test_ds, (test_paths, y_test) = load_splits(limit=args.limit)
+    print("Backend:", keras.backend.backend(), "| GPU:", torch.cuda.is_available())
+
+    train_ds, val_ds, test_ds, (_, y_test) = load_splits(limit=args.limit)
 
     model = build_model()
     model.summary()
 
     callbacks = [
-        tf.keras.callbacks.EarlyStopping(monitor="val_auc", mode="max", patience=4, restore_best_weights=True),
-        tf.keras.callbacks.ModelCheckpoint(str(MODEL_DIR / "cnn_best.keras"), monitor="val_auc", mode="max", save_best_only=True),
+        keras.callbacks.EarlyStopping(monitor="val_auc", mode="max", patience=4, restore_best_weights=True),
+        keras.callbacks.ModelCheckpoint(str(MODEL_DIR / "cnn_best.keras"), monitor="val_auc", mode="max", save_best_only=True),
     ]
 
     history = model.fit(train_ds, validation_data=val_ds, epochs=args.epochs, callbacks=callbacks)
