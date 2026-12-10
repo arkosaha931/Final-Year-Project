@@ -24,19 +24,24 @@ MODEL_DIR = Path("models")
 def build_model():
     model = models.Sequential([
         layers.Input(shape=(IMG_SIZE, IMG_SIZE, 1)),
+
         layers.Conv2D(32, 3, activation="relu", padding="same"),
-        layers.BatchNormalization(),
+        layers.BatchNormalization(momentum=0.9),
         layers.MaxPooling2D(),
 
         layers.Conv2D(64, 3, activation="relu", padding="same"),
-        layers.BatchNormalization(),
+        layers.BatchNormalization(momentum=0.9),
         layers.MaxPooling2D(),
 
         layers.Conv2D(128, 3, activation="relu", padding="same"),
-        layers.BatchNormalization(),
+        layers.BatchNormalization(momentum=0.9),
         layers.MaxPooling2D(),
 
-        layers.GlobalAveragePooling2D(),
+        layers.Conv2D(128, 3, activation="relu", padding="same"),
+        layers.BatchNormalization(momentum=0.9),
+        layers.MaxPooling2D(),
+
+        layers.Flatten(),  # keeps WHERE each pattern is, unlike global average pooling
         layers.Dense(128, activation="relu"),
         layers.Dropout(0.4),
         layers.Dense(1, activation="sigmoid"),
@@ -105,7 +110,7 @@ def main():
     plt.figure(figsize=(4, 4))
     sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
                 xticklabels=["benign", "malicious"], yticklabels=["benign", "malicious"])
-    plt.title("Confusion Matrix — CNN")
+    plt.title("Confusion Matrix - CNN")
     plt.ylabel("True")
     plt.xlabel("Predicted")
     plt.tight_layout()
@@ -113,7 +118,7 @@ def main():
     plt.close()
 
     RocCurveDisplay.from_predictions(y_test, y_proba, name="CNN")
-    plt.title("ROC Curve — CNN")
+    plt.title("ROC Curve - CNN")
     plt.tight_layout()
     plt.savefig(OUT_DIR / "cnn_roc_curve.png")
     plt.close()
